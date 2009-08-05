@@ -345,8 +345,8 @@ exit:
     LOGE("returning from saveAttributes");
 #endif
 
-	DiscardData();
-	
+//DiscardData(); // should be moved to commitchanges
+//
 // Temporarily saving these commented out lines because they represent a lot of figuring out
 // patterns for JNI.
 //    // Get link to Method "entrySet"
@@ -427,6 +427,7 @@ static void commitChanges(JNIEnv *env, jobject jobj, jstring jfilename)
         saveJPGFile(filename);
         (*env)->ReleaseStringUTFChars(env, jfilename, filename);
     }
+    DiscardData(); // Moved from SaveAttributes()
 }
 
 static jbyteArray getThumbnail(JNIEnv *env, jobject jobj, jstring jfilename)
