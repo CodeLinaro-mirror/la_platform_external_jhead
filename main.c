@@ -345,7 +345,6 @@ exit:
     LOGE("returning from saveAttributes");
 #endif
 
-	DiscardData();
 
 // Temporarily saving these commented out lines because they represent a lot of figuring out
 // patterns for JNI.
